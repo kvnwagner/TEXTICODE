@@ -1,0 +1,23 @@
+name: Sincronizar con repo de Camilo
+
+# Copia el main de CamiloTibambre/TEXTICODE al main de este repo.
+# Cloudflare despliega texticode.com cada vez que main cambia.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copiar main de Camilo a main de kvnwagner
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          git clone --bare https://github.com/CamiloTibambre/TEXTICODE.git upstream.git
+          cd upstream.git
+          git push --force "https://x-access-token:${SYNC_TOKEN}@github.com/kvnwagner/TEXTICODE.git" main:main
