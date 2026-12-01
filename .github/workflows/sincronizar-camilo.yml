@@ -2,10 +2,11 @@ name: Sincronizar con repo de Camilo
 
 # Copia el main de CamiloTibambre/TEXTICODE al main de este repo.
 # Cloudflare despliega texticode.com cada vez que main cambia.
-# Se ejecuta cada 15 minutos (GitHub puede retrasarlo unos minutos).
+# Se ejecuta cada 15 minutos en minutos poco congestionados (7, 22, 37, 52),
+# porque GitHub suele saltarse los cron que caen en :00/:15/:30/:45.
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
